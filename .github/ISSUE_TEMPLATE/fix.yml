@@ -21,3 +21,11 @@ body:
     attributes:
       label: ETC
       description: 더 전달할 내용이 있다면 여기에 작성해 주세요.
+  - type: input
+    id: branch-name
+    attributes:
+      label: '🌿 브랜치명'
+      description: '작업명만 영문 소문자, 숫자, 하이픈(-)으로 입력해 주세요. 작업 유형과 이슈 번호는 자동으로 추가됩니다.'
+      placeholder: 'login-error'
+    validations:
+      required: true
