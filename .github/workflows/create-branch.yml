@@ -1,0 +1,111 @@
+name: Create Branch from Issue
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: create-branch-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  create-branch:
+    if: contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create linked branch and comment instructions
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const { owner, repo } = context.repo;
+            const type = issue.title.match(/^\[(Feat|Fix|Refactor|Chore)\](?:\s|$)/)?.[1].toLowerCase();
+
+            if (!type) {
+              core.info('브랜치 자동 생성 대상 이슈가 아닙니다.');
+              return;
+            }
+
+            const body = (issue.body ?? '').replace(/\r\n/g, '\n');
+            const name = body.match(/^### 🌿 브랜치명\n+([\s\S]*?)(?=^### |$(?![\s\S]))/m)?.[1].trim();
+
+            if (!name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) {
+              core.setFailed('브랜치명에는 영문 소문자, 숫자와 단어 사이 하이픈(-)만 입력해 주세요.');
+              return;
+            }
+
+            const branchName = `${type}/${name}/#${issue.number}`;
+
+            // 연결된 브랜치를 조회해 재실행 시 중복 생성을 방지합니다.
+            const data = await github.graphql(`
+              query($owner: String!, $repo: String!, $number: Int!) {
+                repository(owner: $owner, name: $repo) {
+                  ref(qualifiedName: "refs/heads/dev") {
+                    target { oid }
+                  }
+                  issue(number: $number) {
+                    linkedBranches(first: 100) {
+                      nodes { ref { name } }
+                    }
+                  }
+                }
+              }
+            `, { owner, repo, number: issue.number });
+
+            const repository = data.repository;
+            const alreadyLinked = repository.issue.linkedBranches.nodes.some(
+              (branch) => branch.ref?.name === branchName,
+            );
+
+            if (!alreadyLinked) {
+              const oid = repository.ref?.target.oid;
+              if (!oid) {
+                core.setFailed('기준 브랜치 dev를 찾을 수 없습니다.');
+                return;
+              }
+
+              // 브랜치 생성과 이슈의 Development 연결을 함께 처리합니다.
+              await github.graphql(`
+                mutation($input: CreateLinkedBranchInput!) {
+                  createLinkedBranch(input: $input) {
+                    linkedBranch { id }
+                  }
+                }
+              `, { input: { issueId: issue.node_id, name: branchName, oid } });
+            }
+
+            const marker = '<!-- auto-create-branch -->';
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: issue.number, per_page: 100,
+            });
+            if (comments.some((comment) =>
+              comment.user?.login === 'github-actions[bot]' &&
+              comment.body?.includes(marker),
+            )) {
+              core.info('브랜치 이동 안내 댓글이 이미 있습니다.');
+              return;
+            }
+
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number: issue.number,
+              body: [
+                marker,
+                '### 🌿 작업 브랜치가 생성되었습니다!',
+                '',
+                `브랜치: \`${branchName}\` (기준: \`dev\`)`,
+                '',
+                '아래 명령어로 로컬에서 작업을 시작해 주세요.',
+                '',
+                '```bash',
+                'git fetch origin',
+                `git switch --track 'origin/${branchName}'`,
+                '```',
+              ].join('\n'),
+            });
