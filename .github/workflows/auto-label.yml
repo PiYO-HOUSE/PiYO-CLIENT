@@ -46,18 +46,18 @@ jobs:
               Refactor: '🔄 Refactor',
               Test: '🧪 Test',
               Deploy: '🚀 Deploy',
-              Chore: '🖌️ Chore',
+              Chore: '🛠️ Chore',
               Init: '⚙️ Init',
               Style: '🎨 Style',
-              Design: '💄 Design',
+              Design: '🌈 Design',
             };
 
             // 2. 작성자 GitHub 계정과 라벨 매핑
             const members = {
               a1rhun: '🐦‍🔥 기훈',
-              YeBeenChoi: '예빈',
-              KimJongHyun2: '종현',
-              huijeanjang: '희진',
+              YeBeenChoi: '🐦‍⬛ 예빈',
+              KimJongHyun2: '🦩 종현',
+              huijeanjang: '🦅 희진',
             };
 
             // 3. 자동화 대상 라벨 목록
