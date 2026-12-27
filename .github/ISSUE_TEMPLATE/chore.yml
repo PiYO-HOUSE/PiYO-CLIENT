@@ -1,0 +1,31 @@
+name: '🛠️ Chore'
+description: '프로젝트 설정 및 유지보수 작업에 사용합니다.'
+title: '[Chore] '
+labels: '🛠️ Chore'
+body:
+  - type: textarea
+    attributes:
+      label: Describe
+      description: 진행할 설정 또는 유지보수 작업과 목적을 작성해 주세요.
+      placeholder: 자세히 적을수록 좋습니다.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Tasks
+      description: 해야 하는 일에 대한 Tasks를 작성해 주세요.
+      placeholder: 최대한 세분화 해서 적어주세요.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: ETC
+      description: 더 전달할 내용이 있다면 여기에 작성해 주세요.
+  - type: input
+    id: branch-name
+    attributes:
+      label: '🌿 브랜치명'
+      description: '작업명만 영문 소문자, 숫자, 하이픈(-)으로 입력해 주세요. 작업 유형과 이슈 번호는 자동으로 추가됩니다.'
+      placeholder: 'eslint-config'
+    validations:
+      required: true
