@@ -1,6 +1,6 @@
-# PINKBIRD-CLIENT
+# PiYO-CLIENT
 
-SOPT 39기 앱잼 핑크버드 웹
+SOPT 39기 앱잼 피요 웹
 
 ## 시작하기
 
