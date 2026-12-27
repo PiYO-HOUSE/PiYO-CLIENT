@@ -1,0 +1,39 @@
+name: Auto Assign Author
+
+on:
+  issues:
+    types: [opened, reopened]
+  pull_request:
+    types: [opened, reopened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  auto-assign:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Assign author
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+
+            // 1. 팀원 목록
+            const members = ['a1rhun', 'YeBeenChoi', 'KimJongHyun2', 'huijeanjang'];
+
+            // 2. 이슈/PR 작성자 확인(팀원이 아니면 건너뜀)
+            const target = context.payload.issue ?? context.payload.pull_request;
+            const author = target.user.login;
+
+            if (!members.includes(author)) return;
+
+            // 3. 작성자를 Assignee로 지정
+            await github.rest.issues.addAssignees({
+              owner,
+              repo,
+              issue_number: target.number,
+              assignees: [author],
+            });
