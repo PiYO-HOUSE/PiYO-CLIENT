@@ -55,7 +55,11 @@ jobs:
             `, { owner, repo, number: issue.number });
 
             const repository = data.repository;
-            if (repository.issue.linkedBranches.nodes.some((branch) => branch?.ref)) {
+            const branchName = `${type}/${name}/#${issue.number}`;
+            const linkedBranches = repository.issue.linkedBranches.nodes.filter((branch) => branch?.ref);
+            const alreadyLinked = linkedBranches.some((branch) => branch.ref.name === branchName);
+            // 예상한 브랜치의 안내는 복구하되, 다른 연결 브랜치에는 개입하지 않습니다.
+            if (linkedBranches.length > 0 && !alreadyLinked) {
               core.info('이미 연결된 브랜치가 있어 자동 생성을 건너뜁니다.');
               return;
             }
@@ -81,7 +85,6 @@ jobs:
               }
             }
 
-            const branchName = `${type}/${name}/#${issue.number}`;
             if (!name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) {
               const message = '브랜치명에는 영문 소문자, 숫자와 단어 사이 하이픈(-)만 입력해 주세요.';
               await writeNotice([
@@ -93,20 +96,22 @@ jobs:
               return;
             }
 
-            const oid = repository.ref?.target.oid;
-            if (!oid) {
-              core.setFailed('기준 브랜치 dev를 찾을 수 없습니다.');
-              return;
-            }
-
-            // 브랜치 생성과 이슈의 Development 연결을 함께 처리합니다.
-            await github.graphql(`
-              mutation($input: CreateLinkedBranchInput!) {
-                createLinkedBranch(input: $input) {
-                  linkedBranch { id }
-                }
+            if (!alreadyLinked) {
+              const oid = repository.ref?.target.oid;
+              if (!oid) {
+                core.setFailed('기준 브랜치 dev를 찾을 수 없습니다.');
+                return;
               }
-            `, { input: { issueId: issue.node_id, name: branchName, oid } });
+
+              // 브랜치 생성과 이슈의 Development 연결을 함께 처리합니다.
+              await github.graphql(`
+                mutation($input: CreateLinkedBranchInput!) {
+                  createLinkedBranch(input: $input) {
+                    linkedBranch { id }
+                  }
+                }
+              `, { input: { issueId: issue.node_id, name: branchName, oid } });
+            }
 
             await writeNotice([
               successHeading,
