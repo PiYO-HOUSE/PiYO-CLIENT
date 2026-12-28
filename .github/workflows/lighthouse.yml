@@ -51,6 +51,11 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # 측정 서버에 한글 폰트가 없으면 글자가 그려지지 않아 성능 점수가 계산되지 않음
+      - name: Install Korean font
+        continue-on-error: true
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-nanum
+
       # 지표를 보여주는 용도이므로 측정에 실패해도 PR을 막지 않음
       - name: Run Lighthouse
         id: lighthouse
