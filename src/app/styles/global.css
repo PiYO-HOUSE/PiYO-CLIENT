@@ -1,10 +1,7 @@
-/* Tailwind·디자인 토큰은 "Tailwind 토큰·Pretendard" 작업에서 채워요 */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+@import 'tailwindcss';
 
-body {
-  margin: 0;
+/* 디자인 토큰을 등록하는 곳. 색상과 타이포그래피는 디자인이 확정되면 추가*/
+@theme {
+  --font-sans: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
 }
