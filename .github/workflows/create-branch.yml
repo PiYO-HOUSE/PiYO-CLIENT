@@ -14,7 +14,8 @@ concurrency:
 
 jobs:
   create-branch:
-    if: contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    # 이슈 작성자가 팀원인 경우에만 실행
+    if: contains(fromJSON('["a1rhun","YeBeenChoi","KimJongHyun2","huijeanjang"]'), github.event.issue.user.login)
     runs-on: ubuntu-latest
 
     steps:
