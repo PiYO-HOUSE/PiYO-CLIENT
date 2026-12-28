@@ -10,6 +10,7 @@ corepack enable
 pnpm install
 cp .env.example .env
 pnpm dev
+pnpm storybook # 컴포넌트 확인 (http://localhost:6006)
 ```
 
 ## 기술 스택
