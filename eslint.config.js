@@ -28,6 +28,8 @@ export default defineConfig([
   {
     // 레이어 import 규칙: app → pages → features → entities → shared 방향만 허용
     files: ['src/**/*.{ts,tsx}'],
+    // 타입 선언 파일은 레이어에 속하지 않으므로 제외
+    ignores: ['src/vite-env.d.ts'],
     plugins: { boundaries },
     settings: {
       // @features/* 같은 경로 별칭을 실제 폴더로 해석
@@ -41,6 +43,8 @@ export default defineConfig([
       ],
     },
     rules: {
+      // 레이어 폴더 바로 아래처럼 어느 레이어에도 속하지 않는 파일 금지
+      'boundaries/no-unknown-files': 'error',
       'boundaries/dependencies': [
         'error',
         {
