@@ -1,12 +1,13 @@
 import { createBrowserRouter } from 'react-router'
 
+import { BasicLayout } from '@app/layouts/basic-layout'
 import { RootLayout } from '@app/layouts/root-layout'
 import { TabLayout } from '@app/layouts/tab-layout'
 
 import { HomePage } from '@pages/home/home-page'
 import { NotFoundPage } from '@pages/not-found/not-found-page'
 
-import { ROUTE_PATH } from './path'
+import { ROUTE_PATH } from '@shared/constants/path'
 
 export const router = createBrowserRouter([
   {
@@ -48,19 +49,51 @@ export const router = createBrowserRouter([
           },
         ],
       },
-      // 탭바 없는 화면
       {
-        path: ROUTE_PATH.CONCERT_DETAIL,
-        lazy: async () => {
-          const { ConcertDetailPage } = await import('@pages/concert-detail/concert-detail-page')
-          return { Component: ConcertDetailPage }
-        },
+        Component: BasicLayout,
+        children: [
+          {
+            path: ROUTE_PATH.CONCERT_DETAIL,
+            lazy: async () => {
+              const { ConcertDetailPage } = await import('@pages/concert-detail/concert-detail-page')
+              return { Component: ConcertDetailPage }
+            },
+          },
+          {
+            path: ROUTE_PATH.DMATE_INVITE,
+            lazy: async () => {
+              const { DmateInvitePage } = await import('@pages/dmate-invite/dmate-invite-page')
+              return { Component: DmateInvitePage }
+            },
+          },
+        ],
       },
       {
         path: ROUTE_PATH.LOGIN,
         lazy: async () => {
           const { LoginPage } = await import('@pages/login/login-page')
           return { Component: LoginPage }
+        },
+      },
+      {
+        path: ROUTE_PATH.KAKAO_CALLBACK,
+        lazy: async () => {
+          const { KakaoCallbackPage } = await import('@pages/kakao-callback/kakao-callback-page')
+          return { Component: KakaoCallbackPage }
+        },
+      },
+      {
+        path: ROUTE_PATH.ONBOARDING,
+        lazy: async () => {
+          const { OnboardingPage } = await import('@pages/onboarding/onboarding-page')
+          return { Component: OnboardingPage }
+        },
+      },
+      {
+        path: ROUTE_PATH.INVITE,
+        lazy: async () => {
+          const { InvitePage } = await import('@pages/invite/invite-page')
+          return { Component: InvitePage }
         },
       },
       { path: '*', Component: NotFoundPage },
