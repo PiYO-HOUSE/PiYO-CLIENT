@@ -1,0 +1,150 @@
+name: Lighthouse
+
+on:
+  pull_request:
+    branches: [dev]
+    # 화면에 영향을 주는 파일이 바뀐 PR에서만 측정
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'vite.config.ts'
+      - 'lighthouserc.json'
+      - '.github/workflows/lighthouse.yml'
+
+# 같은 PR에 새 커밋이 올라오면 이전 측정은 취소한다.
+concurrency:
+  group: lighthouse-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    # fork에서 올라온 PR은 댓글을 달 권한이 없으므로 제외
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # pnpm 버전은 package.json의 packageManager를 사용
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      # 지표를 보여주는 용도이므로 측정에 실패해도 PR을 막지 않음
+      - name: Run Lighthouse
+        continue-on-error: true
+        run: |
+          npx --yes @lhci/cli@0.18.0 collect
+          npx --yes @lhci/cli@0.18.0 upload
+
+      # PR마다 댓글을 하나만 유지하고, 새 커밋이 올라오면 내용만 갱신
+      - name: Comment Lighthouse result
+        continue-on-error: true
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('node:fs');
+            const dir = '.lighthouseci';
+            const { owner, repo } = context.repo;
+            const { number: issue_number, head } = context.payload.pull_request;
+
+            // 1. 측정 결과를 페이지별로 묶기
+            const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
+            const links = files.includes('links.json')
+              ? JSON.parse(fs.readFileSync(`${dir}/links.json`, 'utf8'))
+              : {};
+            const pages = {};
+
+            for (const file of files.filter((name) => /^lhr-.*\.json$/.test(name))) {
+              const lhr = JSON.parse(fs.readFileSync(`${dir}/${file}`, 'utf8'));
+              (pages[lhr.requestedUrl] ??= []).push(lhr);
+            }
+
+            // 2. 여러 번 측정한 값의 중간값 계산
+            const median = (values) => {
+              const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
+              return sorted[Math.floor(sorted.length / 2)];
+            };
+
+            const score = (runs, category) => {
+              const value = median(runs.map((run) => run.categories[category]?.score ?? NaN));
+              if (value === undefined) return '-';
+              const icon = value >= 0.9 ? '🟢' : value >= 0.5 ? '🟠' : '🔴';
+              return `${icon} ${Math.round(value * 100)}`;
+            };
+
+            const metric = (runs, audit, format) => {
+              const value = median(runs.map((run) => run.audits[audit]?.numericValue ?? NaN));
+              return value === undefined ? '-' : format(value);
+            };
+
+            // 3. 댓글 내용 작성
+            const rows = Object.entries(pages)
+              .sort(([a], [b]) => a.localeCompare(b))
+              .map(([url, runs]) => {
+                const cells = [
+                  `\`${new URL(url).pathname}\``,
+                  score(runs, 'performance'),
+                  score(runs, 'accessibility'),
+                  score(runs, 'best-practices'),
+                  score(runs, 'seo'),
+                  metric(runs, 'largest-contentful-paint', (ms) => `${(ms / 1000).toFixed(1)}s`),
+                  metric(runs, 'cumulative-layout-shift', (value) => value.toFixed(2)),
+                  links[runs[0].finalUrl] ? `[보기](${links[runs[0].finalUrl]})` : '-',
+                ];
+                return `| ${cells.join(' | ')} |`;
+              });
+
+            const result = rows.length
+              ? [
+                  '| 페이지 | 성능 | 접근성 | 권장사항 | SEO | LCP | CLS | 리포트 |',
+                  '| --- | --- | --- | --- | --- | --- | --- | --- |',
+                  ...rows,
+                ]
+              : ['측정에 실패했습니다. Actions 로그를 확인해 주세요.'];
+
+            const marker = '<!-- lighthouse -->';
+            const body = [
+              marker,
+              '### 🔦 Lighthouse',
+              '',
+              ...result,
+              '',
+              `모바일 환경 기준, 3회 측정한 중간값입니다. (Commit: ${head.sha.slice(0, 7)})`,
+            ].join('\n');
+
+            // 4. 기존 댓글이 있으면 갱신, 없으면 새로 작성
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+            });
+            const existing = comments.find(
+              (comment) => comment.user?.type === 'Bot' && comment.body?.includes(marker),
+            );
+
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
