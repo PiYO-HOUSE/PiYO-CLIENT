@@ -3,7 +3,7 @@
     "collect": {
       "staticDistDir": "./dist",
       "isSinglePageApplication": true,
-      "url": ["http://localhost/", "http://localhost/calendar"],
+      "url": ["http://localhost/", "http://localhost/guide"],
       "numberOfRuns": 3
     },
     "upload": {

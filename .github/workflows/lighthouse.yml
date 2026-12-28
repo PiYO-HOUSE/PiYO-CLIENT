@@ -74,8 +74,8 @@ jobs:
             const { owner, repo } = context.repo;
             const { number: issue_number, head } = context.payload.pull_request;
 
-            // 1. 측정 결과를 페이지별로 묶기
-            const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
+            // 1. 측정 결과를 페이지별로 묶기 (파일명이 측정 시각이라 정렬하면 설정 파일의 url 순서와 같음)
+            const files = fs.existsSync(dir) ? fs.readdirSync(dir).sort() : [];
             const links = files.includes('links.json')
               ? JSON.parse(fs.readFileSync(`${dir}/links.json`, 'utf8'))
               : {};
@@ -106,7 +106,6 @@ jobs:
 
             // 3. 댓글 내용 작성
             const rows = Object.entries(pages)
-              .sort(([a], [b]) => a.localeCompare(b))
               .map(([url, runs]) => {
                 const cells = [
                   `\`${new URL(url).pathname}\``,
@@ -142,7 +141,6 @@ jobs:
 
             if (rows.length) {
               const counts = Object.entries(pages)
-                .sort(([a], [b]) => a.localeCompare(b))
                 .map(([url, runs]) => `\`${new URL(url).pathname}\` ${runs.length}회`);
               result.push('', `모바일 환경 기준, 여러 번 측정한 중간값입니다. (측정 횟수: ${counts.join(', ')})`);
             }
