@@ -11,6 +11,7 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'vite.config.ts'
+      - 'tsconfig*.json'
       - 'lighthouserc.json'
       - '.github/workflows/lighthouse.yml'
 
@@ -52,15 +53,20 @@ jobs:
 
       # 지표를 보여주는 용도이므로 측정에 실패해도 PR을 막지 않음
       - name: Run Lighthouse
+        id: lighthouse
         continue-on-error: true
         run: |
           npx --yes @lhci/cli@0.18.0 collect
           npx --yes @lhci/cli@0.18.0 upload
 
       # PR마다 댓글을 하나만 유지하고, 새 커밋이 올라오면 내용만 갱신
+      # 앞 단계가 실패해도 이전 커밋의 점수가 남지 않도록 실행
       - name: Comment Lighthouse result
+        if: ${{ !cancelled() }}
         continue-on-error: true
         uses: actions/github-script@v9
+        env:
+          LIGHTHOUSE_OUTCOME: ${{ steps.lighthouse.outcome }}
         with:
           script: |
             const fs = require('node:fs');
@@ -123,6 +129,24 @@ jobs:
                 ]
               : ['측정에 실패했습니다. Actions 로그를 확인해 주세요.'];
 
+            // 일부만 실패했거나 성능 점수가 비어 있으면 안내 추가
+            const allRuns = Object.values(pages);
+
+            if (rows.length && process.env.LIGHTHOUSE_OUTCOME !== 'success') {
+              result.push('', '⚠️ 측정이나 리포트 업로드가 일부 실패했습니다. Actions 로그를 확인해 주세요.');
+            }
+
+            if (allRuns.some((runs) => score(runs, 'performance') === '-')) {
+              result.push('', 'ℹ️ 화면에 내용이 거의 없으면 성능 점수가 계산되지 않을 수 있습니다.');
+            }
+
+            if (rows.length) {
+              const counts = Object.entries(pages)
+                .sort(([a], [b]) => a.localeCompare(b))
+                .map(([url, runs]) => `\`${new URL(url).pathname}\` ${runs.length}회`);
+              result.push('', `모바일 환경 기준, 여러 번 측정한 중간값입니다. (측정 횟수: ${counts.join(', ')})`);
+            }
+
             const marker = '<!-- lighthouse -->';
             const body = [
               marker,
@@ -130,7 +154,7 @@ jobs:
               '',
               ...result,
               '',
-              `모바일 환경 기준, 3회 측정한 중간값입니다. (Commit: ${head.sha.slice(0, 7)})`,
+              `Commit: ${head.sha.slice(0, 7)}`,
             ].join('\n');
 
             // 4. 기존 댓글이 있으면 갱신, 없으면 새로 작성
