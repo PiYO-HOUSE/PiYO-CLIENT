@@ -49,6 +49,10 @@ jobs:
       - name: Build
         run: pnpm exec vite build
 
+      # 앱 빌드로는 스토리 오류를 잡을 수 없으므로 따로 확인
+      - name: Build Storybook
+        run: pnpm build-storybook
+
   preview:
     needs: ci
     # fork에서 올라온 PR은 Secrets를 읽을 수 없으므로 제외
