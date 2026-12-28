@@ -1,7 +1,7 @@
 import { sentryVitePlugin } from '@sentry/vite-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vitest/config'
 import svgr from 'vite-plugin-svgr'
 
 // DSN이 등록된 배포에서만 소스맵을 만들어 Sentry에 업로드
@@ -53,5 +53,10 @@ export default defineConfig({
   resolve: {
     // tsconfig.app.json의 paths(@app, @pages, @features, @entities, @shared)를 그대로 사용
     tsconfigPaths: true,
+  },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
   },
 })
