@@ -17,9 +17,27 @@ export const TabLayout = () => {
       <main style={{ minHeight: 'calc(100dvh - 56px)' }}>
         <Outlet />
       </main>
-      <nav aria-label="하단 탭" style={{ position: 'sticky', bottom: 0, display: 'flex', justifyContent: 'space-around', background: 'white', padding: '16px' }}>
+      <nav
+        aria-label="하단 탭"
+        style={{
+          position: 'sticky',
+          bottom: 0,
+          display: 'flex',
+          justifyContent: 'space-around',
+          background: 'white',
+          padding: '16px',
+        }}
+      >
         {tabs.map(({ path, label }) => (
-          <NavLink key={path} to={path} end style={({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal', textDecoration: isActive ? 'underline' : 'none' })}>
+          <NavLink
+            key={path}
+            to={path}
+            end
+            style={({ isActive }) => ({
+              fontWeight: isActive ? 'bold' : 'normal',
+              textDecoration: isActive ? 'underline' : 'none',
+            })}
+          >
             {label}
           </NavLink>
         ))}

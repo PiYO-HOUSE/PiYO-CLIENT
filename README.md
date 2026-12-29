@@ -35,20 +35,20 @@ src/
 
 ## 라우트
 
-| 경로                   | 화면      | 레이아웃 |
-| ---------------------- | --------- | -------- |
-| `/`                    | 홈        | 탭바     |
-| `/calendar`            | 캘린더    | 탭바     |
-| `/guide`               | 가이드    | 탭바     |
-| `/dmate`               | 덕메      | 탭바     |
-| `/my`                  | 마이      | 탭바     |
-| `/concerts/:concertId` | 공연 상세 | 기본     |
-| `/login`               | 로그인    | 없음     |
-| `/auth/kakao/callback` | 카카오 콜백 | 없음 |
-| `/onboarding` | 온보딩 | 없음 |
-| `/invite/:code` | 초대 수락 | 없음 |
-| `/dmate/invite` | 덕메 초대 | 기본 |
-| `*` | 404 | 없음 |
+| 경로                   | 화면        | 레이아웃 |
+| ---------------------- | ----------- | -------- |
+| `/`                    | 홈          | 탭바     |
+| `/calendar`            | 캘린더      | 탭바     |
+| `/guide`               | 가이드      | 탭바     |
+| `/dmate`               | 덕메        | 탭바     |
+| `/my`                  | 마이        | 탭바     |
+| `/concerts/:concertId` | 공연 상세   | 기본     |
+| `/login`               | 로그인      | 없음     |
+| `/auth/kakao/callback` | 카카오 콜백 | 없음     |
+| `/onboarding`          | 온보딩      | 없음     |
+| `/invite/:code`        | 초대 수락   | 없음     |
+| `/dmate/invite`        | 덕메 초대   | 기본     |
+| `*`                    | 404         | 없음     |
 
 경로는 `src/shared/constants/path.ts`의 `ROUTE_PATH`로만 사용해요.
 
