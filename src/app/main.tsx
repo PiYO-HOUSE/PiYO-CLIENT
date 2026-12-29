@@ -10,7 +10,7 @@ const enableMocking = async () => {
   if (!import.meta.env.DEV || import.meta.env.VITE_ENABLE_MSW !== 'true') return
 
   const { worker } = await import('@app/mocks/browser')
-  await worker.start({ onUnhandledFrame: 'bypass' })
+  await worker.start()
 }
 
 const renderApp = () => {
