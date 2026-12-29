@@ -17,7 +17,7 @@ export default defineConfig({
           authToken: sentryAuthToken,
           telemetry: false,
           // 업로드한 소스맵은 사이트에 함께 배포되지 않도록 삭제
-          sourcemaps: { filesToDeleteAfterUpload: ['dist/**/*.map'] },
+          sourcemaps: { delete: true },
           // 업로드에 실패해도 배포는 계속 진행
           errorHandler: (error) => console.warn('Sentry 소스맵 업로드 실패:', error.message),
         })
