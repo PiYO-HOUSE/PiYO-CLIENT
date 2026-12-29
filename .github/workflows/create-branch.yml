@@ -72,7 +72,6 @@ jobs:
               comment.user?.login === 'github-actions[bot]' && comment.body?.includes(marker),
             );
             const successHeading = '### 🌿 작업 브랜치가 생성되었습니다!';
-            if (notice?.body.includes(successHeading)) return;
 
             async function writeNotice(message) {
               const body = [marker, message].join('\n');
