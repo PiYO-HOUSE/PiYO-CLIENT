@@ -4,6 +4,9 @@ import { createRoot } from 'react-dom/client'
 import '@app/styles/global.css'
 
 import App from './App'
+import { initSentry } from './sentry'
+
+initSentry()
 
 // 개발 환경에서 VITE_ENABLE_MSW가 'true'일 때만 API 요청을 가짜 응답으로 대체
 const enableMocking = async () => {
