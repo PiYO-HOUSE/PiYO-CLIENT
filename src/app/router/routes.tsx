@@ -10,7 +10,7 @@ import { NotFoundPage } from '@pages/not-found/not-found-page'
 
 import { ROUTE_PATH } from '@shared/constants/path'
 
-export const routes: RouteObject[] = [
+export const ROUTES: RouteObject[] = [
   {
     Component: RootLayout,
     HydrateFallback: () => null,
