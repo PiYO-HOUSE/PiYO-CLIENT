@@ -5,3 +5,11 @@
 @theme {
   --font-sans: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
 }
+
+@layer base {
+  /* 한글이 단어 중간에서 줄바꿈되지 않게 하고, 링크처럼 띄어쓰기 없는 긴 글자는 화면 안에서 줄바꿈 */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
