@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it } from 'vitest'
 
@@ -55,6 +56,92 @@ describe('존재하지 않는 경로', () => {
           level: 1,
         }),
       ).toBeInTheDocument()
+    },
+  )
+})
+
+// lazy 로딩이 끝난 뒤 레이아웃의 표시 여부를 확인한다.
+describe('레이아웃 표시', () => {
+  it.each([
+    ['/', '홈'],
+    ['/calendar', '캘린더'],
+    ['/guide', '가이드'],
+    ['/dmate', '덕메'],
+    ['/my', '마이'],
+  ])('%s에는 하단 탭만 표시한다', async (path, title) => {
+    renderRouter(path)
+
+    await screen.findByRole('heading', { name: title, level: 1 })
+
+    expect(screen.getByRole('navigation', { name: '하단 탭' })).toBeInTheDocument()
+    expect(screen.queryByRole('banner')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '뒤로가기' })).not.toBeInTheDocument()
+  })
+
+  it.each([
+    ['/concerts/123', '공연 상세 123'],
+    ['/dmate/invite', '덕메 초대'],
+  ])('%s에는 뒤로가기 헤더만 표시한다', async (path, title) => {
+    renderRouter(path)
+
+    await screen.findByRole('heading', { name: title, level: 1 })
+
+    const header = screen.getByRole('banner')
+    expect(within(header).getByRole('button', { name: '뒤로가기' })).toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: '하단 탭' })).not.toBeInTheDocument()
+  })
+
+  it.each([
+    ['/login', '로그인'],
+    ['/auth/kakao/callback', '카카오 콜백'],
+    ['/onboarding', '온보딩'],
+    ['/invite/test-code', '초대 수락 test-code'],
+    ['/not-existing-page', '페이지를 찾을 수 없어요'],
+  ])('%s에는 뒤로가기 헤더와 하단 탭을 표시하지 않는다', async (path, title) => {
+    renderRouter(path)
+
+    await screen.findByRole('heading', { name: title, level: 1 })
+
+    expect(screen.queryByRole('banner')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '뒤로가기' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: '하단 탭' })).not.toBeInTheDocument()
+  })
+})
+
+describe('하단 탭 이동', () => {
+  it.each([
+    ['/calendar', '캘린더', '/', '홈'],
+    ['/', '홈', '/calendar', '캘린더'],
+    ['/', '홈', '/guide', '가이드'],
+    ['/', '홈', '/dmate', '덕메'],
+    ['/', '홈', '/my', '마이'],
+  ])(
+    '%s(%s)에서 %s(%s) 탭으로 이동한다',
+    async (startPath, startTitle, targetPath, targetTitle) => {
+      const user = userEvent.setup()
+      const router = renderRouter(startPath)
+
+      await screen.findByRole('heading', { name: startTitle, level: 1 })
+
+      const tabs = within(screen.getByRole('navigation', { name: '하단 탭' }))
+      const previousTab = tabs.getByRole('link', { name: startTitle })
+      expect(previousTab).toHaveAttribute('aria-current', 'page')
+
+      await user.click(tabs.getByRole('link', { name: targetTitle }))
+
+      expect(
+        await screen.findByRole('heading', { name: targetTitle, level: 1 }),
+      ).toBeInTheDocument()
+      expect(router.state.location.pathname).toBe(targetPath)
+
+      // 새 탭 하나만 선택되고 이전 탭의 선택 표시는 해제되어야 한다.
+      const currentTabs = within(screen.getByRole('navigation', { name: '하단 탭' }))
+      expect(currentTabs.getByRole('link', { name: targetTitle })).toHaveAttribute(
+        'aria-current',
+        'page',
+      )
+      expect(currentTabs.getAllByRole('link', { current: 'page' })).toHaveLength(1)
+      expect(previousTab).not.toHaveAttribute('aria-current')
     },
   )
 })
