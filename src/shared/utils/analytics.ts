@@ -1,5 +1,8 @@
 import { matchPath } from 'react-router'
 
+import { ROUTE_PATH } from '@shared/constants/path'
+import { toSafeUrl } from '@shared/utils/safe-url'
+
 declare global {
   interface Window {
     dataLayer?: unknown[]
@@ -11,11 +14,8 @@ declare global {
 const GA_ID = import.meta.env.VITE_GA_ID
 const CLARITY_ID = import.meta.env.VITE_CLARITY_ID
 
-// 주소에 초대 코드 들어가는 화면
-const INVITE_PATH = '/invite/:code'
-
 // Clarity를 시작하지 않는 화면
-const CLARITY_EXCLUDED_PATHS = ['/login', '/auth/kakao/callback', INVITE_PATH]
+const CLARITY_EXCLUDED_PATHS = [ROUTE_PATH.LOGIN, ROUTE_PATH.KAKAO_CALLBACK, ROUTE_PATH.INVITE]
 
 let isGaStarted = false
 let isClarityStarted = false
@@ -32,17 +32,6 @@ const loadScript = (src: string) => {
   script.async = true
   script.src = src
   document.head.append(script)
-}
-
-// 쿼리는 utm_* 만 남기기.
-const toSafeUrl = (href: string) => {
-  const { origin, pathname, searchParams } = new URL(href)
-  const utmParams = new URLSearchParams(
-    [...searchParams].filter(([key]) => key.startsWith('utm_')),
-  ).toString()
-  const safePathname = matchPath(INVITE_PATH, pathname) ? INVITE_PATH : pathname
-
-  return `${origin}${safePathname}${utmParams && `?${utmParams}`}`
 }
 
 const getInitialReferrer = () => {

@@ -1,3 +1,5 @@
+import { ROUTE_PATH } from '@shared/constants/path'
+
 // TODO: 디자인이 나오면 교체
 export const ErrorPage = () => {
   return (
@@ -12,7 +14,7 @@ export const ErrorPage = () => {
       >
         다시 시도
       </button>
-      <a href="/" className="underline">
+      <a href={ROUTE_PATH.HOME} className="underline">
         홈으로 가기
       </a>
     </main>
