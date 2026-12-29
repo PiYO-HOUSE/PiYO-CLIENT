@@ -52,6 +52,22 @@ src/
 
 경로는 `src/shared/constants/path.ts`의 `ROUTE_PATH`로만 사용해요.
 
+## 아이콘
+
+SVG 파일을 `src/shared/assets/icons`에 kebab-case로 추가하고(예: `arrow-left.svg`), 경로 뒤에 `?react`를 붙여 컴포넌트로 불러와요.
+
+```tsx
+import HeartIcon from '@shared/assets/icons/heart.svg?react'
+```
+
+```tsx
+<HeartIcon className="size-6 text-red-500" />
+```
+
+- 색상은 `text-*`, 크기는 `size-*`로 바꿔요. 크기를 지정하지 않으면 원본 크기로 보여요.
+- `?react`로 불러오면 모든 색이 한 가지 색으로 바뀌어요. 로고처럼 여러 색을 쓰는 SVG는 `?react` 없이 불러와 `<img>`로 사용해요.
+- `mask`가 들어 있거나 `fill`, `stroke` 색상이 지정되지 않은 SVG는 색이 제대로 안 바뀔 수 있어요. 추가한 뒤 화면에서 확인해 주세요.
+
 ## Git 컨벤션
 
 - 기본 브랜치 `dev`, 배포 브랜치 `main`
