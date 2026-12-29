@@ -55,7 +55,8 @@ export const router = createBrowserRouter([
           {
             path: ROUTE_PATH.CONCERT_DETAIL,
             lazy: async () => {
-              const { ConcertDetailPage } = await import('@pages/concert-detail/concert-detail-page')
+              const { ConcertDetailPage } =
+                await import('@pages/concert-detail/concert-detail-page')
               return { Component: ConcertDetailPage }
             },
           },
