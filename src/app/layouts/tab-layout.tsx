@@ -2,7 +2,7 @@ import { NavLink, Outlet } from 'react-router'
 
 import { ROUTE_PATH } from '@shared/constants/path'
 
-const tabs = [
+const TABS = [
   { path: ROUTE_PATH.HOME, label: '홈' },
   { path: ROUTE_PATH.CALENDAR, label: '캘린더' },
   { path: ROUTE_PATH.GUIDE, label: '가이드' },
@@ -28,7 +28,7 @@ export const TabLayout = () => {
           padding: '16px',
         }}
       >
-        {tabs.map(({ path, label }) => (
+        {TABS.map(({ path, label }) => (
           <NavLink
             key={path}
             to={path}
