@@ -47,7 +47,7 @@ const toSafeUrl = (href: string) => {
 
 const getInitialReferrer = () => {
   const { referrer } = document
-  return referrer.startsWith(`${window.location.origin}/`) ? toSafeUrl(referrer) : referrer
+  return referrer.startsWith('http') ? toSafeUrl(referrer) : referrer
 }
 
 const sendGaPageView = (id: string) => {
