@@ -4,6 +4,7 @@ import { BasicLayout } from '@app/layouts/basic-layout'
 import { RootLayout } from '@app/layouts/root-layout'
 import { TabLayout } from '@app/layouts/tab-layout'
 
+import { ErrorPage } from '@pages/error/error-page'
 import { HomePage } from '@pages/home/home-page'
 import { NotFoundPage } from '@pages/not-found/not-found-page'
 
@@ -13,6 +14,7 @@ export const router = createBrowserRouter([
   {
     Component: RootLayout,
     HydrateFallback: () => null,
+    ErrorBoundary: ErrorPage,
     children: [
       {
         // 하단 탭바가 있는 화면
