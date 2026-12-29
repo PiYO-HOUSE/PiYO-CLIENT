@@ -46,6 +46,9 @@ jobs:
       - name: Typecheck
         run: pnpm exec tsc -b
 
+      - name: Test
+        run: pnpm test:run
+
       - name: Build
         run: pnpm exec vite build
 
