@@ -2,11 +2,11 @@ import { render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { describe, expect, it } from 'vitest'
 
-import { routes } from './routes'
+import { ROUTES } from './routes'
 
 // 지정한 주소에서 라우터를 실행하는 공통 함수
 const renderRouter = (path: string) => {
-  const router = createMemoryRouter(routes, {
+  const router = createMemoryRouter(ROUTES, {
     initialEntries: [path],
   })
 
