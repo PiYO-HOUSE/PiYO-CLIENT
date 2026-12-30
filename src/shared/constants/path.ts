@@ -1,7 +1,20 @@
 export const ROUTE_PATH = {
   HOME: '/',
   CALENDAR: '/calendar',
+
   GUIDE: '/guide',
+  GUIDE_START: '/guide/start',
+  GUIDE_NICKNAME: '/guide/nickname',
+  GUIDE_SESSION: '/guide/session',
+  GUIDE_SIGNUP: '/guide/signup',
+  GUIDE_APPLY: '/guide/apply',
+  GUIDE_RESULT: '/guide/result',
+  GUIDE_LOSE: '/guide/lose',
+  GUIDE_TICKET_MOBILE: '/guide/ticket/mobile',
+  GUIDE_TICKET_STORE: '/guide/ticket/store',
+  GUIDE_SURVEY: '/guide/survey',
+  GUIDE_SHARE: '/guide/share',
+
   DMATE: '/dmate',
   MY: '/my',
   CONCERT_DETAIL: '/concerts/:concertId',
