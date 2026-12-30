@@ -145,3 +145,31 @@ describe('하단 탭 이동', () => {
     },
   )
 })
+
+describe('뒤로가기', () => {
+  it.each([
+    ['/concerts/123', '공연 상세 123'],
+    ['/dmate/invite', '덕메 초대'],
+  ])('%s에 바로 접근한 뒤 뒤로가기를 누르면 홈으로 이동한다', async (path, title) => {
+    const user = userEvent.setup()
+    const previousHistoryState = window.history.state
+
+    // BasicLayout이 브라우저 기록의 idx를 확인하므로 직접 진입 상태로 설정한다.
+    // 메모리 라우터의 이동 기록과 window.history는 서로 별개다.
+    window.history.replaceState({ idx: 0 }, '')
+
+    try {
+      const router = renderRouter(path)
+
+      await screen.findByRole('heading', { name: title, level: 1 })
+      await user.click(screen.getByRole('button', { name: '뒤로가기' }))
+
+      expect(await screen.findByRole('heading', { name: '홈', level: 1 })).toBeInTheDocument()
+      expect(router.state.location.pathname).toBe('/')
+      expect(screen.queryByRole('button', { name: '뒤로가기' })).not.toBeInTheDocument()
+    } finally {
+      // 테스트가 실패해도 브라우저 기록 상태는 원래대로 돌려놓는다.
+      window.history.replaceState(previousHistoryState, '')
+    }
+  })
+})
