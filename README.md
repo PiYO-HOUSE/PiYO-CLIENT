@@ -2,6 +2,8 @@
 
 SOPT 39기 앱잼 피요 웹
 
+- Storybook: https://piyo-storybook.vercel.app
+
 ## 시작하기
 
 ```bash
