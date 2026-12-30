@@ -9,7 +9,7 @@ export const ErrorPage = () => {
       {/* 새 버전 배포로 이전 파일이 사라진 경우에도 복구되도록 새로고침 */}
       <button
         type="button"
-        className="rounded-lg border px-4 py-2"
+        className="rounded-sm border px-4 py-2"
         onClick={() => window.location.reload()}
       >
         다시 시도
