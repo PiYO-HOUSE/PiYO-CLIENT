@@ -10,6 +10,21 @@ declare global {
   }
 }
 
+type ReceiveMethod = 'mobile' | 'convenience'
+
+// 닉네임, 체험 ID, 이메일, 설문 응답은 넣지 않는다.
+type AnalyticsEvents = {
+  nickname_complete: []
+  session_select: []
+  signup_guide_complete: []
+  apply_complete: [{ receive_method: ReceiveMethod }]
+  result_select: [{ result: 'win' | 'lose' }]
+  lose_next: [{ action: 'continue' | 'finish' }]
+  ticket_complete: [{ receive_method: ReceiveMethod }]
+  survey_submit: []
+  share_click: []
+}
+
 // Production 환경에만 등록
 const GA_ID = import.meta.env.VITE_GA_ID
 const CLARITY_ID = import.meta.env.VITE_CLARITY_ID
@@ -78,4 +93,13 @@ const startClarity = (id: string) => {
 export const trackPageView = () => {
   if (GA_ID) sendGaPageView(GA_ID)
   if (CLARITY_ID) startClarity(CLARITY_ID)
+}
+
+/** 버튼 클릭 등 사용자 행동을 GA4 이벤트로 전송 **/
+
+export const trackEvent = <Name extends keyof AnalyticsEvents>(
+  name: Name,
+  ...params: AnalyticsEvents[Name]
+) => {
+  if (GA_ID) gtag('event', name, ...params)
 }
