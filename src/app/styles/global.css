@@ -72,7 +72,7 @@
   --color-background-default: var(--color-white);
   --color-background-weak: var(--color-gray-100);
   --color-background-shadow: rgb(0 0 0 / 5%);
-  --color-background-dim: rgb(0 0 0 / 40%);
+  --color-background-dim: rgb(0 0 0 / 45%);
 
   --color-action-brand-pink: var(--color-pink-500);
   --color-action-brand-pink-weak: var(--color-pink-200);
