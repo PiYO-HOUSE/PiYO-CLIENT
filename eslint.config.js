@@ -28,8 +28,8 @@ export default defineConfig([
   {
     // 레이어 import 규칙: app → pages → features → entities → shared 방향만 허용
     files: ['src/**/*.{ts,tsx}'],
-    // 타입 선언과 테스트 공통 설정은 앱 레이어에 속하지 않으므로 제외
-    ignores: ['src/vite-env.d.ts', 'src/test/setup.ts'],
+    // 타입 선언과 테스트 공통 파일은 앱 레이어에 속하지 않으므로 제외
+    ignores: ['src/vite-env.d.ts', 'src/test/**'],
     plugins: { boundaries },
     settings: {
       // @features/* 같은 경로 별칭을 실제 폴더로 해석
