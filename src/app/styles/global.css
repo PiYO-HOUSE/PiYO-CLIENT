@@ -1,9 +1,125 @@
 @import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 @import 'tailwindcss';
 
-/* 디자인 토큰을 등록하는 곳. 색상과 타이포그래피는 디자인이 확정되면 추가*/
+/* 피그마 Design System 기준 디자인 토큰 */
 @theme {
   --font-sans: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+
+  /* Base 색상 */
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-mint-100: #f5faf9;
+  --color-mint-200: #e3f8f3;
+  --color-mint-300: #cef7ee;
+  --color-mint-400: #b6f6e8;
+  --color-mint-500: #9cf5e1;
+  --color-mint-600: #6dbbaa;
+  --color-mint-700: #39796c;
+  --color-mint-800: #28584f;
+  --color-mint-900: #193a34;
+
+  --color-pink-100: #fff1f9;
+  --color-pink-200: #ffe0f2;
+  --color-pink-300: #ffc4e6;
+  --color-pink-400: #ffa2d8;
+  --color-pink-500: #ff7dc9;
+  --color-pink-600: #e65eae;
+  --color-pink-700: #be3c86;
+  --color-pink-800: #8f2863;
+  --color-pink-900: #5f1c43;
+
+  --color-gray-100: #f7f7f7;
+  --color-gray-200: #ededed;
+  --color-gray-300: #dbdbdb;
+  --color-gray-400: #c0c0c0;
+  --color-gray-500: #999999;
+  --color-gray-600: #727272;
+  --color-gray-700: #575757;
+  --color-gray-800: #3c3c3c;
+  --color-gray-900: #222222;
+
+  --color-red-100: #fff1ef;
+  --color-red-200: #ffe0dc;
+  --color-red-300: #ffc4bc;
+  --color-red-400: #f89b90;
+  --color-red-500: #ef7064;
+  --color-red-600: #dc4f43;
+  --color-red-700: #b9382f;
+  --color-red-800: #8c2922;
+  --color-red-900: #5c1e1a;
+
+  --color-blue-100: #eff6ff;
+  --color-blue-200: #deecff;
+  --color-blue-300: #bcd8ff;
+  --color-blue-400: #92bbf7;
+  --color-blue-500: #6699e4;
+  --color-blue-600: #4178cd;
+  --color-blue-700: #2d5eac;
+  --color-blue-800: #234780;
+  --color-blue-900: #1c3056;
+
+  /* Semantic 색상 */
+  --color-text-primary: var(--color-gray-900);
+  --color-text-secondary: var(--color-gray-700);
+  --color-text-tertiary: var(--color-gray-500);
+  --color-text-on-fill: var(--color-white);
+  --color-text-pink-strong: var(--color-pink-900);
+  --color-text-pink-secondary: var(--color-pink-800);
+
+  --color-border-primary: var(--color-gray-200);
+
+  --color-background-default: var(--color-white);
+  --color-background-weak: var(--color-gray-100);
+  --color-background-shadow: rgb(0 0 0 / 5%);
+  --color-background-dim: rgb(0 0 0 / 40%);
+
+  --color-action-brand-pink: var(--color-pink-500);
+  --color-action-brand-pink-weak: var(--color-pink-200);
+  --color-action-neutral-primary: var(--color-gray-800);
+  --color-action-neutral-weak: var(--color-gray-200);
+
+  /* 타이포그래피*/
+  --text-title-20-sb: 1.25rem;
+  --text-title-20-sb--line-height: 1.3;
+  --text-title-20-sb--letter-spacing: -0.01em;
+  --text-title-20-sb--font-weight: 600;
+
+  --text-title-18-sb: 1.125rem;
+  --text-title-18-sb--line-height: 1.3;
+  --text-title-18-sb--letter-spacing: -0.01em;
+  --text-title-18-sb--font-weight: 600;
+
+  --text-body-16-sb: 1rem;
+  --text-body-16-sb--line-height: 1.4;
+  --text-body-16-sb--letter-spacing: -0.01em;
+  --text-body-16-sb--font-weight: 600;
+
+  --text-body-16-m: 1rem;
+  --text-body-16-m--line-height: 1.4;
+  --text-body-16-m--letter-spacing: -0.01em;
+  --text-body-16-m--font-weight: 500;
+
+  --text-body-14-m: 0.875rem;
+  --text-body-14-m--line-height: 1.4;
+  --text-body-14-m--letter-spacing: -0.01em;
+  --text-body-14-m--font-weight: 500;
+
+  --text-body-14-r: 0.875rem;
+  --text-body-14-r--line-height: 1.4;
+  --text-body-14-r--letter-spacing: -0.01em;
+  --text-body-14-r--font-weight: 400;
+
+  --text-caption-11-r: 0.6875rem;
+  --text-caption-11-r--line-height: 1.4;
+  --text-caption-11-r--letter-spacing: -0.01em;
+  --text-caption-11-r--font-weight: 400;
+
+  /* 모서리 (피그마의 Infinite는 rounded-full 사용) */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
 }
 
 @layer base {
