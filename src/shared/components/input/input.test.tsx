@@ -77,21 +77,3 @@ describe('입력창', () => {
     expect(screen.getByRole('textbox')).toBeValid()
   })
 })
-import type { ComponentProps } from 'react'
-
-interface TextAreaProps extends Omit<ComponentProps<'textarea'>, 'value' | 'className'> {
-  value: string
-}
-
-export const TextArea = ({ value, maxLength, ...props }: TextAreaProps) => {
-  return (
-    <label className="">
-      <textarea {...props} value={value} maxLength={maxLength} className="" />
-      {maxLength !== undefined && (
-        <span aria-hidden className="">
-          {value.length} / {maxLength}자
-        </span>
-      )}
-    </label>
-  )
-}
