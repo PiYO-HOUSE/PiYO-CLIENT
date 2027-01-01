@@ -1,6 +1,8 @@
 import preview from '#.storybook/preview'
 
 import { Toast } from '@shared/components/toast/toast'
+import { showToast } from '@shared/components/toast/toast-store'
+import { Toaster } from '@shared/components/toast/toaster'
 
 const meta = preview.meta({
   component: Toast,
@@ -23,6 +25,23 @@ export const SpacingCheck = meta.story({
       <div className="flex h-cta-area w-full items-center justify-center bg-gray-200 text-body-14-r">
         CTA 영역
       </div>
+    </div>
+  ),
+})
+
+// 버튼을 누르면 실제 앱처럼 나타났다가 사라지는 토스트
+export const Interactive = meta.story({
+  args: { message: '링크를 복사했어요! 친구에게 보내보세요.' },
+  render: ({ message }) => (
+    <div className="min-h-40">
+      <button
+        type="button"
+        className="rounded-sm bg-gray-200 px-4 py-2 text-body-14-m"
+        onClick={() => showToast(message)}
+      >
+        토스트 띄우기
+      </button>
+      <Toaster />
     </div>
   ),
 })
