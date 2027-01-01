@@ -120,6 +120,23 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 20px;
+
+  /* 하단 고정 CTA 영역 높이 (토스트 위치에도 사용) */
+  --spacing-cta-area: calc(86px + env(safe-area-inset-bottom));
+
+  /* 토스트: 0.5초 나타남 → 1.5초 유지 → 0.5초 사라짐 (TOAST_DURATION과 맞출것) */
+  --animate-toast: toast 2500ms ease-in-out forwards;
+
+  @keyframes toast {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    20%,
+    80% {
+      opacity: 1;
+    }
+  }
 }
 
 @layer base {
