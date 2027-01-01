@@ -24,7 +24,7 @@ export const Button = ({
       type={type}
       disabled={disabled}
       className={cn(
-        'group relative inline-flex h-[46px] items-center gap-2 overflow-hidden rounded-md px-5 text-body-16-m',
+        'group relative flex h-[46px] w-fit items-center justify-center gap-2 overflow-hidden rounded-md px-5 text-body-16-m',
         'cursor-pointer disabled:cursor-not-allowed',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900',
         variant === 'primary'
