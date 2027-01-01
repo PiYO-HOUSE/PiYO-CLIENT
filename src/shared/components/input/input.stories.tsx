@@ -27,7 +27,7 @@ const meta = preview.meta({
       </div>
     ),
   ],
-  render: (args) => <EditableInput {...args} />,
+  render: (args) => <EditableInput key={args.value} {...args} />,
 })
 
 export const Default = meta.story()
