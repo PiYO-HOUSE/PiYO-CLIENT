@@ -9,6 +9,7 @@ const TYPOGRAPHY_TOKENS = [
   'body-16-m',
   'body-14-m',
   'body-14-r',
+  'caption-13-r',
   'caption-11-r',
 ]
 
