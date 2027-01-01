@@ -6,7 +6,10 @@ interface TextAreaProps extends Omit<ComponentProps<'textarea'>, 'value' | 'clas
 
 export const TextArea = ({ value, maxLength, onChange, ...props }: TextAreaProps) => {
   const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
-    if (maxLength !== undefined && event.target.value.length > maxLength) return
+    // 한글은 조합 중에 maxLength를 넘길 수 있어서, 넘치는 입력은 무시 (지우는 건 허용)
+    const nextLength = event.target.value.length
+    if (maxLength !== undefined && nextLength > maxLength && nextLength > value.length) return
+
     onChange?.(event)
   }
   return (

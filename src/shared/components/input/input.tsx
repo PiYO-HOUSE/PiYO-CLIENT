@@ -11,7 +11,9 @@ export const Input = ({ value, maxLength, errorMessage, onChange, ...props }: In
   const errorId = useId()
   const isError = Boolean(errorMessage)
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-    if (maxLength !== undefined && event.target.value.length > maxLength) return
+    // 한글은 조합 중에 maxLength를 넘길 수 있어서, 넘치는 입력은 무시 (지우는 건 허용)
+    const nextLength = event.target.value.length
+    if (maxLength !== undefined && nextLength > maxLength && nextLength > value.length) return
 
     onChange?.(event)
   }
