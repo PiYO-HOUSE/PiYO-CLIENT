@@ -7,7 +7,7 @@ import { Toaster } from '@shared/components/toast/toaster'
 import { CtaArea } from './cta-area'
 
 const meta = preview.meta({
-  title: 'shared/CtaArea',
+  title: 'shared/components/CtaArea',
   component: CtaArea,
   parameters: {
     layout: 'fullscreen',

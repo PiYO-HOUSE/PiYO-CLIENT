@@ -3,7 +3,7 @@ import preview from '#.storybook/preview'
 import { CtaButton } from './cta-button'
 
 const meta = preview.meta({
-  title: 'shared/CtaButton',
+  title: 'shared/components/CtaButton',
   component: CtaButton,
   args: {
     children: '가입 완료',
