@@ -96,6 +96,7 @@ describe('레이아웃 표시', () => {
 
   it.each([
     [ROUTE_PATH.LOGIN, '로그인'],
+    [ROUTE_PATH.GUIDE_LOSE, '낙첨 안내'],
     [ROUTE_PATH.KAKAO_CALLBACK, '카카오 콜백'],
     [ROUTE_PATH.ONBOARDING, '온보딩'],
     [generatePath(ROUTE_PATH.INVITE, { code: 'test-code' }), '초대 수락 test-code'],

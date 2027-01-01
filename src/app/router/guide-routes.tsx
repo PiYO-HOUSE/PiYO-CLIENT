@@ -39,13 +39,6 @@ export const GUIDE_DETAIL_ROUTES: RouteObject[] = [
     },
   },
   {
-    path: ROUTE_PATH.GUIDE_LOSE,
-    lazy: async () => {
-      const { GuideLosePage } = await import('@pages/guide/lose/guide-lose-page')
-      return { Component: GuideLosePage }
-    },
-  },
-  {
     path: ROUTE_PATH.GUIDE_TICKET_MOBILE,
     lazy: async () => {
       const { GuideTicketMobilePage } =
@@ -66,6 +59,13 @@ export const GUIDE_DETAIL_ROUTES: RouteObject[] = [
 ]
 
 export const GUIDE_STANDALONE_ROUTES: RouteObject[] = [
+  {
+    path: ROUTE_PATH.GUIDE_LOSE,
+    lazy: async () => {
+      const { GuideLosePage } = await import('@pages/guide/lose/guide-lose-page')
+      return { Component: GuideLosePage }
+    },
+  },
   {
     path: ROUTE_PATH.GUIDE_START,
     lazy: async () => {
