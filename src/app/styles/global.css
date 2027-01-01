@@ -87,6 +87,9 @@
   --color-component-pressed: rgb(0 0 0 / 16%);
   --color-component-disabled: rgb(255 255 255 / 50%);
 
+  /* 그라데이션 (bg-brand-linear) */
+  --background-image-brand-linear: linear-gradient(to right, #ffc6e7, #ff9ad5);
+
   /* 타이포그래피*/
   --text-title-20-sb: 1.25rem;
   --text-title-20-sb--line-height: 1.3;
