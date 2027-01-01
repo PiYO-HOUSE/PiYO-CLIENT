@@ -1,6 +1,7 @@
 import { matchPath } from 'react-router'
 
 import { ROUTE_PATH } from '@shared/constants/path'
+import type { ReceiveMethod } from '@shared/types/receive-method'
 import { toSafeUrl } from '@shared/utils/safe-url'
 
 declare global {
@@ -9,8 +10,6 @@ declare global {
     clarity?: ((...args: unknown[]) => void) & { q?: unknown[] }
   }
 }
-
-export type ReceiveMethod = 'mobile' | 'convenience'
 
 // 닉네임, 체험 ID, 이메일, 설문 응답은 넣지 않는다.
 interface AnalyticsEvents {
