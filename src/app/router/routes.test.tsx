@@ -81,6 +81,7 @@ describe('레이아웃 표시', () => {
 
   it.each([
     [ROUTE_PATH.GUIDE, '가이드'],
+    [ROUTE_PATH.GUIDE_SESSION, '공연과 회차 선택'],
     [generatePath(ROUTE_PATH.CONCERT_DETAIL, { concertId: '123' }), '공연 상세 123'],
     [ROUTE_PATH.DMATE_INVITE, '덕메 초대'],
   ])('%s에는 뒤로가기 헤더만 표시한다', async (path, title) => {

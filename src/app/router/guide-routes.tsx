@@ -4,6 +4,13 @@ import { ROUTE_PATH } from '@shared/constants/path'
 
 export const GUIDE_DETAIL_ROUTES: RouteObject[] = [
   {
+    path: ROUTE_PATH.GUIDE_SESSION,
+    lazy: async () => {
+      const { GuideSessionPage } = await import('@pages/guide/session/guide-session-page')
+      return { Component: GuideSessionPage }
+    },
+  },
+  {
     path: ROUTE_PATH.GUIDE,
     lazy: async () => {
       const { GuidePage } = await import('@pages/guide/guide-page')
@@ -71,13 +78,6 @@ export const GUIDE_STANDALONE_ROUTES: RouteObject[] = [
     lazy: async () => {
       const { GuideNicknamePage } = await import('@pages/guide/nickname/guide-nickname-page')
       return { Component: GuideNicknamePage }
-    },
-  },
-  {
-    path: ROUTE_PATH.GUIDE_SESSION,
-    lazy: async () => {
-      const { GuideSessionPage } = await import('@pages/guide/session/guide-session-page')
-      return { Component: GuideSessionPage }
     },
   },
   {
