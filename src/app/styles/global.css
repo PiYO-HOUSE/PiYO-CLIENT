@@ -67,17 +67,25 @@
   --color-text-pink-strong: var(--color-pink-900);
   --color-text-pink-secondary: var(--color-pink-800);
 
-  --color-border-primary: var(--color-gray-200);
+  --color-border-primary: var(--color-gray-300);
 
   --color-background-default: var(--color-white);
   --color-background-weak: var(--color-gray-100);
-  --color-background-shadow: rgb(0 0 0 / 5%);
-  --color-background-dim: rgb(0 0 0 / 45%);
+  --color-background-brand-weak: var(--color-mint-100);
+  --color-background-shadow-strong: rgb(0 0 0 / 45%);
+  --color-background-shadow-weak: rgb(0 0 0 / 5%);
 
   --color-action-brand-pink: var(--color-pink-500);
   --color-action-brand-pink-weak: var(--color-pink-200);
+  --color-action-brand-mint: var(--color-mint-500);
   --color-action-neutral-primary: var(--color-gray-800);
+  --color-action-neutral-secondary: var(--color-gray-400);
   --color-action-neutral-weak: var(--color-gray-200);
+  --color-action-danger: var(--color-red-700);
+
+  --color-component-hover: rgb(0 0 0 / 8%);
+  --color-component-pressed: rgb(0 0 0 / 16%);
+  --color-component-disabled: rgb(255 255 255 / 50%);
 
   /* 타이포그래피*/
   --text-title-20-sb: 1.25rem;
@@ -109,6 +117,11 @@
   --text-body-14-r--line-height: 1.4;
   --text-body-14-r--letter-spacing: -0.01em;
   --text-body-14-r--font-weight: 400;
+
+  --text-caption-13-r: 0.8125rem;
+  --text-caption-13-r--line-height: 1.4;
+  --text-caption-13-r--letter-spacing: -0.01em;
+  --text-caption-13-r--font-weight: 400;
 
   --text-caption-11-r: 0.6875rem;
   --text-caption-11-r--line-height: 1.4;
