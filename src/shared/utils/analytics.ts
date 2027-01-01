@@ -10,7 +10,7 @@ declare global {
   }
 }
 
-type ReceiveMethod = 'mobile' | 'convenience'
+export type ReceiveMethod = 'mobile' | 'convenience'
 
 // 닉네임, 체험 ID, 이메일, 설문 응답은 넣지 않는다.
 interface AnalyticsEvents {
