@@ -7,7 +7,7 @@ import type { ReceiveMethod } from '@shared/types/receive-method'
 interface GuideProgress {
   experienceId: string | null
   nickname: string | null
-  sessionId: string | null // 공연 회차 ID
+  concertSessionId: string | null // 공연 회차 ID
   receiveMethod: ReceiveMethod | null
   isSurveySubmitted: boolean
 }
@@ -15,7 +15,7 @@ interface GuideProgress {
 // 값을 바꾸는 함수
 interface GuideProgressActions {
   registerNickname: (experienceId: string, nickname: string) => void
-  setSessionId: (sessionId: string) => void
+  setConcertSessionId: (concertSessionId: string) => void
   setReceiveMethod: (receiveMethod: ReceiveMethod) => void
   resetReceiveMethod: () => void
   completeSurvey: () => void
@@ -24,7 +24,7 @@ interface GuideProgressActions {
 const INITIAL_PROGRESS: GuideProgress = {
   experienceId: null,
   nickname: null,
-  sessionId: null,
+  concertSessionId: null,
   receiveMethod: null,
   isSurveySubmitted: false,
 }
@@ -38,7 +38,7 @@ export const useGuideProgressStore = create<GuideProgress & GuideProgressActions
       // 닉네임을 새로 등록하면 전에 고른 값은 초기화
       registerNickname: (experienceId, nickname) =>
         set({ ...INITIAL_PROGRESS, experienceId, nickname }),
-      setSessionId: (sessionId) => set({ sessionId }),
+      setConcertSessionId: (concertSessionId) => set({ concertSessionId }),
       setReceiveMethod: (receiveMethod) => set({ receiveMethod }),
       resetReceiveMethod: () => set({ receiveMethod: null }),
       completeSurvey: () => set({ isSurveySubmitted: true }),
