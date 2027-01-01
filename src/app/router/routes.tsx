@@ -10,6 +10,8 @@ import { NotFoundPage } from '@pages/not-found/not-found-page'
 
 import { ROUTE_PATH } from '@shared/constants/path'
 
+import { GUIDE_DETAIL_ROUTES, GUIDE_STANDALONE_ROUTES } from './guide-routes'
+
 export const ROUTES: RouteObject[] = [
   {
     Component: RootLayout,
@@ -26,13 +28,6 @@ export const ROUTES: RouteObject[] = [
             lazy: async () => {
               const { CalendarPage } = await import('@pages/calendar/calendar-page')
               return { Component: CalendarPage }
-            },
-          },
-          {
-            path: ROUTE_PATH.GUIDE,
-            lazy: async () => {
-              const { GuidePage } = await import('@pages/guide/guide-page')
-              return { Component: GuidePage }
             },
           },
           {
@@ -69,6 +64,8 @@ export const ROUTES: RouteObject[] = [
               return { Component: DmateInvitePage }
             },
           },
+
+          ...GUIDE_DETAIL_ROUTES,
         ],
       },
       {
@@ -99,6 +96,9 @@ export const ROUTES: RouteObject[] = [
           return { Component: InvitePage }
         },
       },
+
+      ...GUIDE_STANDALONE_ROUTES,
+
       { path: '*', Component: NotFoundPage },
     ],
   },

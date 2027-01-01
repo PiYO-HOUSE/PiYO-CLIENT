@@ -35,22 +35,35 @@ src/
 
 ## 라우트
 
-| 경로                   | 화면        | 레이아웃 |
-| ---------------------- | ----------- | -------- |
-| `/`                    | 홈          | 탭바     |
-| `/calendar`            | 캘린더      | 탭바     |
-| `/guide`               | 가이드      | 탭바     |
-| `/dmate`               | 덕메        | 탭바     |
-| `/my`                  | 마이        | 탭바     |
-| `/concerts/:concertId` | 공연 상세   | 기본     |
-| `/login`               | 로그인      | 없음     |
-| `/auth/kakao/callback` | 카카오 콜백 | 없음     |
-| `/onboarding`          | 온보딩      | 없음     |
-| `/invite/:code`        | 초대 수락   | 없음     |
-| `/dmate/invite`        | 덕메 초대   | 기본     |
-| `*`                    | 404         | 없음     |
+| 경로                   | 화면               | 레이아웃 |
+| ---------------------- | ------------------ | -------- |
+| `/`                    | 홈                 | 탭바     |
+| `/calendar`            | 캘린더             | 탭바     |
+| `/guide`               | 가이드             | 기본     |
+| `/guide/start`         | 가이드 시작        | 없음     |
+| `/guide/nickname`      | 닉네임 입력        | 없음     |
+| `/guide/session`       | 공연과 회차 선택   | 기본     |
+| `/guide/signup`        | 가입 가이드        | 기본     |
+| `/guide/apply`         | 응모 가이드        | 기본     |
+| `/guide/result`        | 당락 확인          | 기본     |
+| `/guide/lose`          | 낙첨 안내          | 없음     |
+| `/guide/ticket/mobile` | 모바일 티켓 가이드 | 기본     |
+| `/guide/ticket/store`  | 편의점 티켓 가이드 | 기본     |
+| `/guide/survey`        | 만족도 조사        | 없음     |
+| `/guide/share`         | 공유               | 없음     |
+| `/dmate`               | 덕메               | 탭바     |
+| `/my`                  | 마이               | 탭바     |
+| `/concerts/:concertId` | 공연 상세          | 기본     |
+| `/login`               | 로그인             | 없음     |
+| `/auth/kakao/callback` | 카카오 콜백        | 없음     |
+| `/onboarding`          | 온보딩             | 없음     |
+| `/invite/:code`        | 초대 수락          | 없음     |
+| `/dmate/invite`        | 덕메 초대          | 기본     |
+| `*`                    | 404                | 없음     |
 
 경로는 `src/shared/constants/path.ts`의 `ROUTE_PATH`로만 사용해요.
+
+기본 레이아웃은 뒤로가기 헤더를 표시해요. 가이드 경로는 `src/app/router/guide-routes.tsx`에서 기본 레이아웃을 사용하는 `GUIDE_DETAIL_ROUTES`와 페이지에서 헤더를 구성하는 `GUIDE_STANDALONE_ROUTES`로 나눠 관리해요.
 
 ## 아이콘
 
