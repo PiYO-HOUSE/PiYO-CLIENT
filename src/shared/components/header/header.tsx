@@ -1,6 +1,8 @@
 // Header 컴포넌트
 import type { ReactNode } from 'react'
 
+import ChevronLeftIcon from '@shared/assets/icons/chevron-left.svg?react'
+
 interface HeaderProps {
   title: string
   onBackClick: () => void
@@ -17,7 +19,7 @@ export const Header = ({ title, onBackClick, stepButton }: HeaderProps) => {
           onClick={onBackClick}
           className="flex size-11 shrink-0 cursor-pointer items-center justify-center"
         >
-          {/* TODO: pr #57(아이콘) 머지되면 chevron-left 아이콘 연결하기 */}
+          <ChevronLeftIcon aria-hidden className="text-gray-800" />
         </button>
         <h1 className="truncate text-title-20-sb text-text-primary">{title}</h1>
       </div>
