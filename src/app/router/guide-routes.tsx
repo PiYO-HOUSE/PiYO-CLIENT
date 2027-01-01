@@ -4,6 +4,13 @@ import { ROUTE_PATH } from '@shared/constants/path'
 
 export const GUIDE_DETAIL_ROUTES: RouteObject[] = [
   {
+    path: ROUTE_PATH.GUIDE,
+    lazy: async () => {
+      const { GuidePage } = await import('@pages/guide/guide-page')
+      return { Component: GuidePage }
+    },
+  },
+  {
     path: ROUTE_PATH.GUIDE_SIGNUP,
     lazy: async () => {
       const { GuideSignupPage } = await import('@pages/guide/signup/guide-signup-page')

@@ -31,13 +31,6 @@ export const ROUTES: RouteObject[] = [
             },
           },
           {
-            path: ROUTE_PATH.GUIDE,
-            lazy: async () => {
-              const { GuidePage } = await import('@pages/guide/guide-page')
-              return { Component: GuidePage }
-            },
-          },
-          {
             path: ROUTE_PATH.DMATE,
             lazy: async () => {
               const { DmatePage } = await import('@pages/dmate/dmate-page')

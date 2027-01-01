@@ -67,7 +67,6 @@ describe('레이아웃 표시', () => {
   it.each([
     [ROUTE_PATH.HOME, '홈'],
     [ROUTE_PATH.CALENDAR, '캘린더'],
-    [ROUTE_PATH.GUIDE, '가이드'],
     [ROUTE_PATH.DMATE, '덕메'],
     [ROUTE_PATH.MY, '마이'],
   ])('%s에는 하단 탭만 표시한다', async (path, title) => {
@@ -81,6 +80,7 @@ describe('레이아웃 표시', () => {
   })
 
   it.each([
+    [ROUTE_PATH.GUIDE, '가이드'],
     [generatePath(ROUTE_PATH.CONCERT_DETAIL, { concertId: '123' }), '공연 상세 123'],
     [ROUTE_PATH.DMATE_INVITE, '덕메 초대'],
   ])('%s에는 뒤로가기 헤더만 표시한다', async (path, title) => {
@@ -111,10 +111,26 @@ describe('레이아웃 표시', () => {
 })
 
 describe('하단 탭 이동', () => {
+  it('가이드 탭으로 이동하면 하단 탭 대신 뒤로가기 헤더를 표시한다', async () => {
+    const user = userEvent.setup()
+    const router = renderRouter(ROUTE_PATH.HOME)
+
+    await screen.findByRole('heading', { name: '홈', level: 1 })
+
+    const tabs = within(screen.getByRole('navigation', { name: '하단 탭' }))
+    await user.click(tabs.getByRole('link', { name: '가이드' }))
+
+    expect(await screen.findByRole('heading', { name: '가이드', level: 1 })).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe(ROUTE_PATH.GUIDE)
+    expect(screen.queryByRole('navigation', { name: '하단 탭' })).not.toBeInTheDocument()
+    expect(
+      within(screen.getByRole('banner')).getByRole('button', { name: '뒤로가기' }),
+    ).toBeInTheDocument()
+  })
+
   it.each([
     [ROUTE_PATH.CALENDAR, '캘린더', ROUTE_PATH.HOME, '홈'],
     [ROUTE_PATH.HOME, '홈', ROUTE_PATH.CALENDAR, '캘린더'],
-    [ROUTE_PATH.HOME, '홈', ROUTE_PATH.GUIDE, '가이드'],
     [ROUTE_PATH.HOME, '홈', ROUTE_PATH.DMATE, '덕메'],
     [ROUTE_PATH.HOME, '홈', ROUTE_PATH.MY, '마이'],
   ])(
