@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 
-import type { ReceiveMethod } from '@shared/utils/analytics'
+import type { ReceiveMethod } from '@shared/types/receive-method'
 
 // 저장하는 값 (null은 아직 입력하거나 고르지 않은 상태)
 interface GuideProgress {
