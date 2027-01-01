@@ -1,4 +1,4 @@
-import { useId, type ComponentProps } from 'react'
+import { useId, type ComponentProps, type ChangeEvent } from 'react'
 
 import { cn } from '@shared/utils/cn'
 
@@ -7,9 +7,14 @@ interface InputProps extends Omit<ComponentProps<'input'>, 'value' | 'className'
   errorMessage?: string
 }
 
-export const Input = ({ value, maxLength, errorMessage, ...props }: InputProps) => {
+export const Input = ({ value, maxLength, errorMessage, onChange, ...props }: InputProps) => {
   const errorId = useId()
   const isError = Boolean(errorMessage)
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    if (maxLength !== undefined && event.target.value.length > maxLength) return
+
+    onChange?.(event)
+  }
 
   return (
     <div>
@@ -25,6 +30,7 @@ export const Input = ({ value, maxLength, errorMessage, ...props }: InputProps) 
           {...props}
           value={value}
           maxLength={maxLength}
+          onChange={handleChange}
           aria-invalid={isError}
           aria-describedby={isError ? errorId : undefined}
           className="min-w-0 flex-1 text-body-16-m text-text-primary caret-action-brand-pink outline-none placeholder:text-text-tertiary"
