@@ -13,7 +13,7 @@ declare global {
 type ReceiveMethod = 'mobile' | 'convenience'
 
 // 닉네임, 체험 ID, 이메일, 설문 응답은 넣지 않는다.
-type AnalyticsEvents = {
+interface AnalyticsEvents {
   nickname_complete: []
   session_select: []
   signup_guide_complete: []
