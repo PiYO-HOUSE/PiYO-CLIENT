@@ -33,8 +33,7 @@ export const Input = ({ value, maxLength, errorMessage, ...props }: InputProps) 
           <span
             aria-hidden
             className={cn(
-              'shrink-0 text-caption-11-r',
-              //   caption13r
+              'shrink-0 text-caption-13-r',
               isError ? 'text-action-danger' : 'text-text-tertiary',
             )}
           >
