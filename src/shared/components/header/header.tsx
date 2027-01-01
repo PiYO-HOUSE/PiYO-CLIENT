@@ -11,7 +11,7 @@ interface HeaderProps {
 
 export const Header = ({ title, onBackClick, stepButton }: HeaderProps) => {
   return (
-    <header className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-background-default py-2 pr-5 pl-3 shadow-[0_4px_4px_var(--color-background-shadow)]">
+    <header className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-background-default py-2 pr-5 pl-3 shadow-[0_4px_4px_var(--color-background-shadow-weak)]">
       <div className="flex min-w-0 items-center">
         <button
           type="button"
