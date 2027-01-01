@@ -47,7 +47,7 @@ export const Filled = meta.story({
   args: { value: '응모 과정을 미리 연습해 볼 수 있어서 좋았어요.' },
 })
 
-// 글이 길어지면 입력 영역만 스크롤되고 글자 수는 아래에 고정되는지 확인
+// 글이 길어지면 스크롤 없이 높이가 늘어나는지 확인
 export const LongText = meta.story({
   args: { value: '응모 과정을 미리 연습해 볼 수 있어서 좋았어요. '.repeat(15).trim() },
 })

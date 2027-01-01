@@ -6,12 +6,12 @@ interface TextAreaProps extends Omit<ComponentProps<'textarea'>, 'value' | 'clas
 
 export const TextArea = ({ value, maxLength, ...props }: TextAreaProps) => {
   return (
-    <label className="flex h-45 flex-col rounded-md border border-border-primary px-4 py-3 focus-within:border-action-brand-pink">
+    <label className="flex min-h-44.5 flex-col gap-1 rounded-md border border-border-primary px-4 py-3 focus-within:border-action-brand-pink">
       <textarea
         {...props}
         value={value}
         maxLength={maxLength}
-        className="flex-1 resize-none text-body-16-m text-text-primary caret-action-brand-pink outline-none placeholder:text-text-tertiary"
+        className="field-sizing-content flex-1 resize-none text-body-16-m [word-break:normal] text-text-primary caret-action-brand-pink outline-none placeholder:text-text-tertiary"
       />
       {maxLength !== undefined && (
         <span aria-hidden className="self-end text-caption-13-r text-text-tertiary">
