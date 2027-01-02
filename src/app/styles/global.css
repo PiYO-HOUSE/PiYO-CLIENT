@@ -150,6 +150,15 @@
       opacity: 1;
     }
   }
+
+  /* 바텀시트: 0.6초 동안 아래에서 올라옴 */
+  --animate-sheet-up: sheet-up 600ms ease-in-out;
+
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
 }
 
 @layer base {
