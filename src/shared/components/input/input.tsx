@@ -22,7 +22,7 @@ export const Input = ({ value, maxLength, errorMessage, onChange, ...props }: In
     <div>
       <label
         className={cn(
-          'flex items-center gap-2 rounded-md border px-4 py-3',
+          'flex h-11.5 items-center gap-2 rounded-md border px-4',
           isError
             ? 'border-action-danger'
             : 'border-border-primary focus-within:border-action-brand-pink',
